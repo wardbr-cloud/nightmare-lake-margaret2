@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nightmare on Lake Margaret - Costume Contest</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Creepster', 'Segoe UI', cursive, sans-serif;
+            background: #0a0a0a;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(139, 0, 0, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 69, 0, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(75, 0, 130, 0.3) 0%, transparent 50%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.5) 2px, rgba(0,0,0,.5) 4px);
+            pointer-events: none;
+            opacity: 0.03;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1a0000 0%, #2d0a1f 100%);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(255, 0, 0, 0.3), 0 0 60px rgba(139, 0, 0, 0.2);
+            overflow: hidden;
+            border: 2px solid #8b0000;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a0000 0%, #4a0000 100%);
+            color: #ff4500;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #8b0000;
+            text-shadow: 0 0 10px rgba(255, 69, 0, 0.8), 0 0 20px rgba(139, 0, 0, 0.6);
+            position: relative;
+        }
+        
+        .header::after {
+            content: '🦇🦇🦇';
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            font-size: 20px;
+            opacity: 0.6;
+            letter-spacing: 180px;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            animation: flicker 3s infinite;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+            55% { opacity: 1; }
+            57% { opacity: 0.9; }
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+            color: #ff6347;
+        }
+        
+        .qr-section {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 2px solid #8b0000;
+        }
+        
+        .qr-section h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #ff4500;
+            text-shadow: 0 0 10px rgba(255, 69, 0, 0.5);
+        }
+        
+        #qrcode {
+            display: inline-block;
+            padding: 15px;
+            background: #000;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+            border: 2px solid #8b0000;
+        }
+        
+        .form-section {
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .category {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .category label {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ff6347;
+            margin-bottom: 12px;
+            text-shadow: 0 0 5px rgba(255, 69, 0, 0.5);
+        }
+        
+        .category input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #8b0000;
+            border-radius: 6px;
+            transition: all 0.3s;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+        }
+        
+        .category input::placeholder {
+            color: #666;
+        }
+        
+        .category input:focus {
+            outline: none;
+            border-color: #ff4500;
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #8b0000 0%, #4a0000 100%);
+            border: 2px solid #ff4500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.6);
+            background: linear-gradient(135deg, #a00000 0%, #6a0000 100%);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .success-message {
+            display: none;
+            padding: 20px;
+            background: rgba(0, 100, 0, 0.3);
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            border-radius: 6px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+        
+        .instruction {
+            background: rgba(139, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            color: #ff6347;
+            font-size: 14px;
+            border: 1px solid #8b0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💀 Nightmare on Lake Margaret 💀</h1>
+            <p>Costume Contest - Vote for your favorite costumes!</p>
+        </div>
+        
+        <div class="qr-section">
+            <h2>Scan to Vote on Your Phone</h2>
+            <div id="qrcode"></div>
+        </div>
+        
+        <div class="form-section">
+            <div class="instruction">
+                📝 Enter the <strong>COSTUME</strong> of your choice for each category.
+            </div>
+            
+            <form id="votingForm">
+                <div class="category">
+                    <label for="best">🏆 Best Costume</label>
+                    <input type="text" id="best" name="best" placeholder="Enter contestant name or number">
+                </div>
+                
+                <div class="category">
+                    <label for="couples">💑 Best Couples Costume</label>
+                    <input type="text" id="couples" name="couples" placeholder="Enter contestant name or number">
+                </div>
+                
+                <div class="category">
+                    <label for="sexiest">🔥 Sexiest Costume</label>
+                    <input type="text" id="sexiest" name="sexiest" placeholder="Enter contestant name or number">
+                </div>
+                
+                <div class="category">
+                    <label for="funniest">😂 Funniest Costume</label>
+                    <input type="text" id="funniest" name="funniest" placeholder="Enter contestant name or number">
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Votes</button>
+                
+                <div class="success-message" id="successMessage">
+                    ✅ Thank you! Your votes have been recorded!
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Generate QR code with the current page URL
+        const qrcode = new QRCode(document.getElementById("qrcode"), {
+            text: window.location.href,
+            width: 200,
+            height: 200,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+        
+        // Check if user has already voted
+        function hasVoted() {
+            return localStorage.getItem('hasVotedHalloween') === 'true';
+        }
+        
+        // Check on page load
+        window.addEventListener('load', function() {
+            if (hasVoted()) {
+                document.getElementById('votingForm').innerHTML = '<div style="text-align: center; padding: 40px; color: #856404;"><h2>✅ You have already voted!</h2><p style="margin-top: 10px;">Thank you for participating in our Halloween costume contest.</p></div>';
+            }
+        });
+        
+        // Handle form submission
+        document.getElementById('votingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check again if they've already voted
+            if (hasVoted()) {
+                alert('You have already submitted your vote!');
+                return;
+            }
+            
+            const formData = {
+                best: document.getElementById('best').value,
+                couples: document.getElementById('couples').value,
+                sexiest: document.getElementById('sexiest').value,
+                funniest: document.getElementById('funniest').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Store votes in localStorage (you can replace this with a backend API call)
+            const votes = JSON.parse(localStorage.getItem('allVotes') || '[]');
+            votes.push(formData);
+            localStorage.setItem('allVotes', JSON.stringify(votes));
+            
+            // Mark that this user has voted
+            localStorage.setItem('hasVotedHalloween', 'true');
+            
+            // Show success message and disable form
+            document.getElementById('votingForm').innerHTML = '<div style="text-align: center; padding: 40px; color: #155724; background: rgba(0, 100, 0, 0.3); border: 2px solid #00ff00; border-radius: 6px;"><h2>✅ Thank you for voting!</h2><p style="margin-top: 10px;">Your votes have been successfully recorded.</p></div>';
+        });
+    </script>
+</body>
+</html>
